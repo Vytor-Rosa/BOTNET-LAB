@@ -1,0 +1,4 @@
+tem que instalar essas dependencias
+
+pip install icmplib
+pip install scapy
