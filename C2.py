@@ -3,7 +3,7 @@
 import socket
 import threading
 from icmplib import ping
-from agent import scan_network
+from agent import scanNetwork
 
 #lista de conexões e endereços
 conexoes = []
@@ -54,7 +54,7 @@ def main():
             print("Lista de dispositivos conectados limpa.")
         if comando.lower() == "ping":
             alvo = input("Digite o endereço IP do dispositivo para enviar ping: ")
-            scan_network(alvo)
+            scanNetwork(alvo)
             count = int(input("Digite o número de pacotes de ping a serem enviados: "))
             interval = float(input("Digite o intervalo entre os pacotes de ping (em segundos): "))
             timeout = float(input("Digite o tempo limite para cada pacote de ping (em segundos): "))
