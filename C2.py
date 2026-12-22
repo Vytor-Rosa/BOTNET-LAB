@@ -4,6 +4,7 @@ import socket
 import threading
 from icmplib import ping
 from agent import scanNetwork
+from concurrent.futures import ThreadPoolExecutor
 
 #lista de conexões e endereços
 conexoes = []
@@ -58,12 +59,19 @@ def main():
             count = int(input("Digite o número de pacotes de ping a serem enviados: "))
             interval = float(input("Digite o intervalo entre os pacotes de ping (em segundos): "))
             timeout = float(input("Digite o tempo limite para cada pacote de ping (em segundos): "))
-            for addr in enderecos:
-                try:
-                    resposta = ping(alvo, count=count, interval=interval, source=addr[0], timeout=timeout)
-                    print(f"Ping para {alvo}: {resposta.packets_received}/{resposta.packets_sent} pacotes recebidos, tempo médio de resposta: {resposta.avg_rtt} ms")
-                except:
-                    print(f"Erro ao enviar ping para {alvo}")
+            
+            with ThreadPoolExecutor() as executor:
+                futures = []
+                for addr in enderecos:
+                    future = executor.submit(ping, alvo, count=count, interval=interval, source=addr[0], timeout=timeout)
+                    futures.append(future)
+
+                for future in futures:
+                    try:
+                        resposta = future.result()
+                        print(f"Ping para {alvo}: {resposta.packets_received}/{resposta.packets_sent} pacotes recebidos, tempo médio de resposta: {resposta.avg_rtt} ms")
+                    except:
+                        print(f"Erro ao enviar ping para {alvo}")
                     break
         for conn in conexoes:
             try:
