@@ -67,8 +67,13 @@ def main():
             interval = int(comando.split()[5])
             timeout = int(comando.split()[7])
             scanNetwork(alvo)
-
             pingDevice(comando, alvo, count, interval, timeout)
+        if comando.lower() == "help":
+            print("Comandos disponíveis:")
+            print("listar - Lista os dispositivos conectados")
+            print("limpar - Limpa a lista de dispositivos conectados")
+            print("ping -a <alvo> -c <count> -i <interval> -t <timeout> -s <source>")
+            print("sair - Encerra o servidor de comando e controle")
 
         for conn in conexoes:
             try:
@@ -77,7 +82,7 @@ def main():
                 print(f"Erro ao enviar comando para {enderecos[conexoes.index(conn)][0]}:{enderecos[conexoes.index(conn)][1]}")
 
 def pingDevice(comando, alvo, count, interval, timeout):
-    if comando.split()[8] == "/all":        
+    if comando.split()[9] == "/all":        
         # Envia pings para o alvo usando múltiplos endereços de origem
         with ThreadPoolExecutor() as executor:
             futures = []
