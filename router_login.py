@@ -90,5 +90,5 @@ passwords = [
   "Symbol", "TANDBERG", "10023", "xbox", "telco", "admin_1", "tellabs#1",
   "tiaranet", "talent", "imss7.0", "extendnet", "enter", "NAU", "HTTP",
   "166816", "visual", "SESAME", "wyse", "winterm", "Fireport", "r@p8p0r+",
-  "1502", "xd", "2222", "x-admin", "22222", "zoomadsl", "expert03", "@dsl_xilno"
+  "1502", "xd", "2222", "x-admin", "22222", "111111", "zoomadsl", "expert03", "@dsl_xilno"
 ]
