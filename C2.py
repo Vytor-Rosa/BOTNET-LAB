@@ -73,6 +73,7 @@ def main():
             print("limpar - Limpa a lista de dispositivos conectados")
             print("ping -a <alvo> -c <count> -i <interval> -t <timeout> -s <source>")
             print("sair - Encerra o servidor de comando e controle")
+            print("scan <alvo> - Realiza varredura na rede do alvo (xxx.xxx.xxx)")
         if comando.split()[0].lower() == "scan":
             alvo = comando.split()[1]
             scanNetwork(alvo)
