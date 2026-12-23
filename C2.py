@@ -39,7 +39,7 @@ def aceitarConexoes(server):
 # Função para estabelecer a conexão e enviar comandos aos dispositivos infectados
 def main():
     host = '0.0.0.0'
-    port = 44444
+    port = 4444
     server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     server.bind((host, port))
     server.listen(9)

